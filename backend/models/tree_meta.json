@@ -1,0 +1,5 @@
+{
+  "model_type": "LightGBM",
+  "cv_auc_mean": 0.9398,
+  "test_auc": 0.9401
+}

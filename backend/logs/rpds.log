@@ -1,0 +1,366 @@
+{"version": "KAAD-1.1.0", "architect": "KAAD (King Aksharaditya Deolia)", "event": "rpds_startup", "level": "info", "logger": "main", "timestamp": "2026-03-03T06:21:36.139050Z"}
+{"online": true, "event": "connectivity_check", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T06:21:37.260742Z"}
+{"count": 46, "event": "whitelist_loaded", "level": "info", "logger": "engines.whitelist_engine", "timestamp": "2026-03-03T06:21:37.262072Z"}
+{"path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\cnn_model.pt", "hint": "Run backend/training/train_cnn.py to generate model.", "event": "cnn_model_not_found", "level": "warning", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T06:21:37.262755Z"}
+{"path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\tree_model.pkl", "hint": "Run backend/training/train_tree.py to generate model.", "event": "tree_model_not_found", "level": "warning", "logger": "engines.tree_engine", "timestamp": "2026-03-03T06:21:37.264414Z"}
+{"count": 300, "event": "blacklist_updated", "level": "info", "logger": "engines.blacklist_engine", "timestamp": "2026-03-03T06:21:38.784309Z"}
+{"cnn": false, "tree": false, "blacklist": true, "online": true, "event": "rpds_ready", "level": "info", "logger": "main", "timestamp": "2026-03-03T06:21:38.784899Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 1.02, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:21:39.125062Z"}
+{"version": "KAAD-1.1.0", "architect": "KAAD (King Aksharaditya Deolia)", "event": "rpds_startup", "level": "info", "logger": "main", "timestamp": "2026-03-03T06:23:44.895156Z"}
+{"online": true, "event": "connectivity_check", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T06:23:45.834956Z"}
+{"count": 46, "event": "whitelist_loaded", "level": "info", "logger": "engines.whitelist_engine", "timestamp": "2026-03-03T06:23:45.836037Z"}
+{"path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\cnn_model.pt", "hint": "Run backend/training/train_cnn.py to generate model.", "event": "cnn_model_not_found", "level": "warning", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T06:23:45.836915Z"}
+{"path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\tree_model.pkl", "hint": "Run backend/training/train_tree.py to generate model.", "event": "tree_model_not_found", "level": "warning", "logger": "engines.tree_engine", "timestamp": "2026-03-03T06:23:45.837368Z"}
+{"count": 300, "event": "blacklist_updated", "level": "info", "logger": "engines.blacklist_engine", "timestamp": "2026-03-03T06:23:47.479379Z"}
+{"cnn": false, "tree": false, "blacklist": true, "online": true, "event": "rpds_ready", "level": "info", "logger": "main", "timestamp": "2026-03-03T06:23:47.480121Z"}
+{"method": "GET", "path": "/", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:27:46.264795Z"}
+{"method": "GET", "path": "/favicon.ico", "status": 404, "elapsed_ms": 0.48, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:27:46.331296Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.49, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:28:03.263653Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:28:33.240016Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.26, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:29:03.547438Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.38, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:29:33.235609Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:30:03.541316Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.23, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:30:33.228793Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:31:03.535928Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.25, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:31:38.235226Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.72, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:32:38.546310Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.3, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:33:38.238587Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 1.31, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:34:38.542242Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.49, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:35:38.239925Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.41, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:36:38.538546Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:37:29.967506Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.23, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:37:32.959061Z"}
+{"method": "OPTIONS", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 0.19, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:37:32.971730Z"}
+{"method": "POST", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 32.08, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:37:33.005456Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.29, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:38:03.266967Z"}
+{"method": "POST", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 0.81, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:38:18.035798Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.9, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:38:33.545490Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:39:03.236749Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.24, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:39:33.541030Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:40:38.533157Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:41:38.232047Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.4, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:42:38.542768Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.4, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:43:38.233538Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.53, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:44:38.537332Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.25, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:45:38.229504Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.56, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:46:38.538795Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.27, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:47:38.238730Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:48:38.533065Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.42, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:49:38.228319Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.42, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:50:38.547937Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.52, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:51:38.231079Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.33, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:52:38.537523Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.33, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:53:38.238946Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.43, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:54:38.538317Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.35, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:55:38.230987Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.42, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:56:38.543143Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:57:38.230839Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.42, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:58:38.548084Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.36, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T06:59:38.234288Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:00:38.535266Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.31, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:01:38.238300Z"}
+{"method": "OPTIONS", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 0.13, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:01:57.645272Z"}
+{"method": "POST", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 0.69, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:01:57.647344Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.33, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:02:02.957658Z"}
+{"method": "GET", "path": "/", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:02:19.981423Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.32, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:02:33.271664Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.38, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:03:03.233823Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:03:33.537027Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:04:38.546476Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.59, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:05:38.231836Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.35, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:06:38.536080Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.54, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:07:38.233360Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.41, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:08:03.542183Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.49, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:08:33.234253Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.48, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:09:38.545264Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.36, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:10:38.234052Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.34, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:11:38.533852Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:12:38.236775Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:13:38.547765Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:14:38.240026Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.43, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:15:38.540576Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:16:38.536281Z"}
+{"online": false, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T07:49:11.482779Z"}
+{"breaker": "blacklist", "count": 1, "error": "Cannot connect to host openphish.com:443 ssl:default [getaddrinfo failed]", "event": "circuit_failure", "level": "warning", "logger": "circuit_breaker", "timestamp": "2026-03-03T07:49:11.490203Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:49:13.820507Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.43, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:49:39.082909Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.47, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:50:38.535381Z"}
+{"online": true, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T07:51:12.668747Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.41, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:51:38.238636Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 3.2, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:52:38.540410Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:53:38.233572Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.41, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:54:38.541019Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.42, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:58:43.666540Z"}
+{"online": false, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T07:58:44.095899Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.38, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T07:59:38.546835Z"}
+{"online": true, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T07:59:45.065082Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.57, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T08:00:38.239983Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.65, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T08:01:38.548038Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.31, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T08:02:38.231298Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.61, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T08:03:38.534123Z"}
+{"breaker": "blacklist", "count": 2, "error": "Cannot connect to host openphish.com:443 ssl:default [getaddrinfo failed]", "event": "circuit_failure", "level": "warning", "logger": "circuit_breaker", "timestamp": "2026-03-03T11:39:35.882068Z"}
+{"online": false, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T11:39:35.892727Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.27, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:39:44.455738Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.23, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:40:09.912641Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.3, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:40:27.217395Z"}
+{"online": true, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T11:40:36.863587Z"}
+{"method": "GET", "path": "/", "status": 200, "elapsed_ms": 1.01, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:40:44.722530Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.26, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:40:56.915301Z"}
+{"method": "OPTIONS", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 0.23, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:41:25.217576Z"}
+{"method": "POST", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 1.23, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:41:25.221404Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.46, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:41:26.915167Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.27, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:41:56.911727Z"}
+{"method": "POST", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 0.78, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:41:57.884800Z"}
+{"method": "POST", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 0.9, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:42:15.535194Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.27, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:42:26.914924Z"}
+{"method": "POST", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 0.86, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:42:27.111561Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.54, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:42:57.534148Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:43:27.241000Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.48, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:44:38.542975Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.47, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:45:38.229804Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.33, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:46:38.546768Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.3, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:47:38.232861Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.38, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:48:38.539876Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.35, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:49:38.240202Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.51, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:50:38.543666Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.36, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:51:38.231344Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.4, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:52:38.532796Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.34, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:53:38.235828Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:54:38.540967Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.58, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:55:38.239593Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.36, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:56:38.540827Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.27, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:57:38.225980Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.6, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:58:38.537254Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.29, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T11:59:38.227149Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.3, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:00:38.532955Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.58, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:01:38.227411Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.44, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:02:38.545465Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.4, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:03:38.233008Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.49, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:04:38.533213Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.38, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:32:19.870985Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.23, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:32:38.531674Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.49, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:33:38.239657Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.4, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:34:38.543275Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 1.99, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:35:38.240422Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.44, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:36:38.537242Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.36, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:37:38.228516Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.54, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:38:38.534920Z"}
+{"count": 300, "event": "blacklist_updated", "level": "info", "logger": "engines.blacklist_engine", "timestamp": "2026-03-03T12:54:35.005518Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.85, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:54:36.414821Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.49, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:55:40.791590Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.5, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:56:38.239466Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.4, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:57:38.561257Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.56, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:58:38.229931Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.51, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T12:59:38.552077Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.71, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:00:38.252036Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.74, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:01:38.552231Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.88, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:02:38.553141Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 1.5, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:03:38.250815Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.7, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:04:38.540587Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.49, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:05:38.241712Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.49, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:06:38.536622Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.41, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:07:38.234097Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.94, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:08:38.546087Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.46, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:09:38.245345Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.54, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:10:38.541052Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:11:38.241566Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.33, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:12:38.545602Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.42, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:13:38.237728Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.41, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:14:38.551600Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.84, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:15:38.234265Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.35, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:16:38.550761Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:17:38.231582Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.36, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:18:38.551365Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.9, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:19:38.247401Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.57, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:20:38.546319Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.57, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:21:38.238164Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.85, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:22:38.564949Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.51, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:23:38.239637Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.76, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:24:38.552913Z"}
+{"online": false, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T13:25:25.530318Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.63, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:25:38.552806Z"}
+{"online": true, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T13:26:27.055456Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.97, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:26:38.249289Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.32, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:27:38.540715Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.41, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:28:38.235238Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.42, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:29:38.544327Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.64, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:30:38.551765Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.7, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T13:31:38.232843Z"}
+{"breaker": "blacklist", "count": 1, "error": "Cannot connect to host openphish.com:443 ssl:default [getaddrinfo failed]", "event": "circuit_failure", "level": "warning", "logger": "circuit_breaker", "timestamp": "2026-03-03T17:49:37.398183Z"}
+{"online": false, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T17:49:37.421882Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.53, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T17:49:58.198440Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.65, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T17:50:38.544440Z"}
+{"online": true, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T17:50:38.610982Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.49, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T17:51:38.228952Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T17:52:38.540374Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.61, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T17:53:38.237304Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T17:54:38.545012Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.5, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T17:55:38.226750Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.55, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T17:56:38.538805Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 1.08, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T17:57:38.244319Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 1.66, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T17:58:38.553636Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.35, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T17:59:38.238920Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.8, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:00:38.546033Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.86, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:01:38.233559Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.43, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:02:38.544824Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.43, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:03:38.239810Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.26, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:04:38.541092Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:05:28.031863Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.4, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:05:30.772124Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.34, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:05:30.777946Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.4, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:05:33.676470Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:05:33.681579Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:06:04.546702Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.25, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:06:34.233926Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.76, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:07:04.544264Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.29, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:07:34.240983Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.38, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:08:04.551119Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.5, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:08:34.239199Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.47, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:09:38.553466Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.33, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:10:10.257711Z"}
+{"event": "rpds_shutdown", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:10:17.201846Z"}
+{"version": "KAAD-1.1.0", "architect": "KAAD (King Aksharaditya Deolia)", "event": "rpds_startup", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:10:20.462842Z"}
+{"online": true, "event": "connectivity_check", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T18:10:21.094204Z"}
+{"count": 100003, "event": "whitelist_loaded", "level": "info", "logger": "engines.whitelist_engine", "timestamp": "2026-03-03T18:10:21.136177Z"}
+{"T": 0.6751, "event": "cnn_temperature_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:10:21.137698Z"}
+{"path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\cnn_model.pt", "event": "cnn_model_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:10:21.145694Z"}
+{"type": "lightgbm_sklearn", "path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\tree_model.pkl", "event": "tree_model_loaded", "level": "info", "logger": "engines.tree_engine", "timestamp": "2026-03-03T18:10:22.282472Z"}
+{"count": 300, "event": "blacklist_updated", "level": "info", "logger": "engines.blacklist_engine", "timestamp": "2026-03-03T18:10:24.287803Z"}
+{"cnn": true, "tree": true, "blacklist": true, "online": true, "event": "rpds_ready", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:10:24.288310Z"}
+{"event": "rpds_shutdown", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:10:24.290417Z"}
+{"version": "KAAD-1.1.0", "architect": "KAAD (King Aksharaditya Deolia)", "event": "rpds_startup", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:10:26.863006Z"}
+{"online": true, "event": "connectivity_check", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T18:10:27.572374Z"}
+{"count": 100003, "event": "whitelist_loaded", "level": "info", "logger": "engines.whitelist_engine", "timestamp": "2026-03-03T18:10:27.594369Z"}
+{"T": 0.6751, "event": "cnn_temperature_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:10:27.595989Z"}
+{"path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\cnn_model.pt", "event": "cnn_model_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:10:27.603243Z"}
+{"type": "lightgbm_sklearn", "path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\tree_model.pkl", "event": "tree_model_loaded", "level": "info", "logger": "engines.tree_engine", "timestamp": "2026-03-03T18:10:28.657573Z"}
+{"count": 300, "event": "blacklist_updated", "level": "info", "logger": "engines.blacklist_engine", "timestamp": "2026-03-03T18:10:30.023443Z"}
+{"cnn": true, "tree": true, "blacklist": true, "online": true, "event": "rpds_ready", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:10:30.024027Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.51, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:10:38.577645Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.46, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:11:38.268652Z"}
+{"event": "rpds_shutdown", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:11:40.553068Z"}
+{"version": "KAAD-1.1.0", "architect": "KAAD (King Aksharaditya Deolia)", "event": "rpds_startup", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:11:43.312189Z"}
+{"online": true, "event": "connectivity_check", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T18:11:44.053699Z"}
+{"count": 100003, "event": "whitelist_loaded", "level": "info", "logger": "engines.whitelist_engine", "timestamp": "2026-03-03T18:11:44.074290Z"}
+{"T": 0.6751, "event": "cnn_temperature_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:11:44.075791Z"}
+{"path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\cnn_model.pt", "event": "cnn_model_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:11:44.084509Z"}
+{"type": "lightgbm_sklearn", "path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\tree_model.pkl", "event": "tree_model_loaded", "level": "info", "logger": "engines.tree_engine", "timestamp": "2026-03-03T18:11:45.183284Z"}
+{"count": 300, "event": "blacklist_updated", "level": "info", "logger": "engines.blacklist_engine", "timestamp": "2026-03-03T18:11:46.620976Z"}
+{"cnn": true, "tree": true, "blacklist": true, "online": true, "event": "rpds_ready", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:11:46.621485Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.73, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:12:38.594416Z"}
+{"event": "rpds_shutdown", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:12:47.035289Z"}
+{"version": "KAAD-1.1.0", "architect": "KAAD (King Aksharaditya Deolia)", "event": "rpds_startup", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:12:49.614120Z"}
+{"online": true, "event": "connectivity_check", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T18:12:50.183265Z"}
+{"count": 100003, "event": "whitelist_loaded", "level": "info", "logger": "engines.whitelist_engine", "timestamp": "2026-03-03T18:12:50.203925Z"}
+{"T": 0.6751, "event": "cnn_temperature_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:12:50.205461Z"}
+{"path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\cnn_model.pt", "event": "cnn_model_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:12:50.212479Z"}
+{"type": "lightgbm_sklearn", "path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\tree_model.pkl", "event": "tree_model_loaded", "level": "info", "logger": "engines.tree_engine", "timestamp": "2026-03-03T18:12:51.138940Z"}
+{"count": 300, "event": "blacklist_updated", "level": "info", "logger": "engines.blacklist_engine", "timestamp": "2026-03-03T18:12:52.519647Z"}
+{"cnn": true, "tree": true, "blacklist": true, "online": true, "event": "rpds_ready", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:12:52.520022Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.51, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:12:57.654236Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.38, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:13:28.280262Z"}
+{"event": "rpds_shutdown", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:13:28.493204Z"}
+{"version": "KAAD-1.1.0", "architect": "KAAD (King Aksharaditya Deolia)", "event": "rpds_startup", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:13:31.126996Z"}
+{"online": true, "event": "connectivity_check", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T18:13:31.830874Z"}
+{"count": 100003, "event": "whitelist_loaded", "level": "info", "logger": "engines.whitelist_engine", "timestamp": "2026-03-03T18:13:31.852322Z"}
+{"T": 0.6751, "event": "cnn_temperature_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:13:31.853932Z"}
+{"path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\cnn_model.pt", "event": "cnn_model_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:13:31.861017Z"}
+{"type": "lightgbm_sklearn", "path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\tree_model.pkl", "event": "tree_model_loaded", "level": "info", "logger": "engines.tree_engine", "timestamp": "2026-03-03T18:13:32.846725Z"}
+{"count": 300, "event": "blacklist_updated", "level": "info", "logger": "engines.blacklist_engine", "timestamp": "2026-03-03T18:13:34.269449Z"}
+{"cnn": true, "tree": true, "blacklist": true, "online": true, "event": "rpds_ready", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:13:34.269971Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.46, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:13:58.605978Z"}
+{"event": "rpds_shutdown", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:14:03.968201Z"}
+{"version": "KAAD-1.1.0", "architect": "KAAD (King Aksharaditya Deolia)", "event": "rpds_startup", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:14:06.861290Z"}
+{"online": true, "event": "connectivity_check", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T18:14:07.647107Z"}
+{"count": 100003, "event": "whitelist_loaded", "level": "info", "logger": "engines.whitelist_engine", "timestamp": "2026-03-03T18:14:07.686782Z"}
+{"T": 0.6751, "event": "cnn_temperature_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:14:07.688915Z"}
+{"path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\cnn_model.pt", "event": "cnn_model_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-03T18:14:07.696817Z"}
+{"type": "lightgbm_sklearn", "path": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\rpds\\backend\\models\\tree_model.pkl", "event": "tree_model_loaded", "level": "info", "logger": "engines.tree_engine", "timestamp": "2026-03-03T18:14:09.031591Z"}
+{"count": 300, "event": "blacklist_updated", "level": "info", "logger": "engines.blacklist_engine", "timestamp": "2026-03-03T18:14:10.410651Z"}
+{"cnn": true, "tree": true, "blacklist": true, "online": true, "event": "rpds_ready", "level": "info", "logger": "main", "timestamp": "2026-03-03T18:14:10.411267Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.68, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:14:28.610539Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.71, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:14:58.308779Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.55, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:15:28.612495Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.53, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:15:58.310611Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.29, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:16:38.626123Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.52, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:17:38.332158Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.23, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:18:38.637046Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.36, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:19:38.337473Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.42, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:20:38.657511Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.32, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:21:38.362766Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.26, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:22:38.669521Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.33, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:23:38.382989Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:24:38.694491Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.43, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:25:38.387052Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.29, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:26:38.705692Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.6, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:27:38.405437Z"}
+{"online": false, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T18:31:20.138242Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.51, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:31:21.972692Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.44, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:31:33.517463Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:31:35.201438Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.3, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:31:35.204365Z"}
+{"method": "GET", "path": "/", "status": 200, "elapsed_ms": 0.91, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:31:43.552043Z"}
+{"method": "GET", "path": "/", "status": 200, "elapsed_ms": 0.35, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:31:44.181458Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:31:49.158729Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 1.24, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:32:19.706785Z"}
+{"online": true, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-03T18:32:20.700949Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.48, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:32:49.415017Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:33:19.471040Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.38, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:33:21.649921Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.59, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:33:52.411274Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.65, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:34:22.711160Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.31, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:34:51.647358Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.64, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:35:22.719992Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.36, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:35:51.648381Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.29, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:36:22.708606Z"}
+{"method": "OPTIONS", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 0.2, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:36:37.898757Z"}
+{"method": "POST", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 91.4, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:36:37.993186Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.43, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:36:51.963565Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.53, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:37:21.648836Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.24, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:37:52.716225Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.26, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:38:21.649911Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.58, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:38:52.713355Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.26, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:39:22.410893Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.5, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:40:38.709506Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:41:38.404170Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:41:57.709098Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.23, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:42:22.401899Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.32, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:42:56.997451Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.23, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:43:26.705383Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.5, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:43:57.707339Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.63, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:44:27.403422Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.44, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:44:57.719037Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.29, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:45:17.113040Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.41, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:45:17.115666Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.37, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:45:29.873772Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.49, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:46:00.716533Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.55, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:46:30.401120Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.5, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:47:00.717287Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.29, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:47:30.402397Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.38, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:48:00.718035Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.36, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:48:30.403487Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.46, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:49:38.720301Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.44, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:50:00.714473Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.3, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:50:38.412237Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.58, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:51:06.718401Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.49, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:52:06.650664Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.24, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:52:06.654062Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.52, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:52:37.710056Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.26, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:53:07.399981Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.35, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:53:37.707842Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:54:07.405090Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.45, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:54:37.720817Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:54:51.521983Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.32, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:55:22.709078Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.53, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:55:52.412328Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.44, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:56:22.390524Z"}
+{"method": "OPTIONS", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 0.13, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:56:47.593097Z"}
+{"method": "POST", "path": "/api/v1/analyze", "status": 200, "elapsed_ms": 18.58, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:56:47.613706Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.56, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:56:51.522926Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.28, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:57:21.840828Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.28, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:57:51.522058Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.6, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:58:22.721467Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.24, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:58:52.408343Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.23, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:59:24.855298Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.4, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T18:59:52.400546Z"}
+{"method": "GET", "path": "/api/v1/health", "status": 200, "elapsed_ms": 0.39, "event": "http_request", "level": "info", "logger": "api.middleware", "timestamp": "2026-03-03T19:00:22.712471Z"}

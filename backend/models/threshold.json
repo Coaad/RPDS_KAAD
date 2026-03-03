@@ -1,0 +1,5 @@
+{
+  "threshold": 0.4783,
+  "youden_j": 0.9504,
+  "roc_auc": 0.9959
+}

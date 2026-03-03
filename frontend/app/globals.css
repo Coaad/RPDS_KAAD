@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #080d1a;
+  --surface: #0d1426;
+  --card: #111827;
+  --border: #1e2d4a;
+  --accent: #00d4ff;
+  --green: #39ff14;
+  --yellow: #ffd700;
+  --orange: #ff8c00;
+  --red: #ff3b5c;
+  --text: #e0e7ff;
+  --muted: #6b7a9e;
+}
+
+/* ── Light Mode ──────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg: #f0f4f8;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: #d1dce8;
+  --accent: #0087cc;
+  --green: #16a34a;
+  --yellow: #b45309;
+  --orange: #c2410c;
+  --red: #dc2626;
+  --text: #1a2340;
+  --muted: #64748b;
+}
+
+/* Smooth theme transition on all colour-bearing properties */
+*,
+*::before,
+*::after {
+  transition: background-color 250ms ease, border-color 250ms ease,
+    color 250ms ease, box-shadow 250ms ease;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Glassmorphism card */
+.glass {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Grid scan animation overlay */
+.scan-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 3%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Neon text */
+.neon-accent {
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+}
+
+.neon-green {
+  color: var(--green);
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
+}
+
+.neon-red {
+  color: var(--red);
+  text-shadow: 0 0 10px rgba(255, 59, 92, 0.6);
+}
+
+/* Verdict colour helpers */
+.verdict-safe {
+  color: var(--green);
+}
+
+.verdict-suspicious {
+  color: var(--yellow);
+}
+
+.verdict-high {
+  color: var(--orange);
+}
+
+.verdict-critical {
+  color: var(--red);
+}
+
+/* Scan button glow */
+.btn-scan {
+  @apply relative overflow-hidden font-semibold tracking-widest uppercase;
+  background: linear-gradient(135deg, #00d4ff22, #00d4ff11);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  transition: all 0.2s ease;
+}
+
+.btn-scan:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.5);
+}
+
+.btn-scan:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Shimmer effect on skeleton loaders */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #1e2d4a 25%, #243456 50%, #1e2d4a 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 4px;
+}

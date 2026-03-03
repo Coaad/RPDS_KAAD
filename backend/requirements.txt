@@ -1,0 +1,31 @@
+# RPDS Backend Requirements – Python 3.13 compatible
+# ──────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.7.1
+pydantic-settings>=2.2.1
+
+# Numeric / ML – Python 3.13 requires numpy 2.x and sklearn 1.6+
+numpy>=2.0.0
+scikit-learn>=1.6.0
+
+# LightGBM – 4.4+ has Python 3.13 wheels
+lightgbm>=4.4.0
+
+# PyTorch CPU-only – 2.6+ has Python 3.13 wheels
+# Installed separately by start_backend.bat (special index URL)
+# torch>=2.6.0
+
+# HTTP / networking
+requests>=2.31.0
+aiohttp>=3.9.5
+
+# URL parsing
+tldextract>=5.1.2
+
+# Utils
+cachetools>=5.3.3
+structlog>=24.1.0
+joblib>=1.4.2
+python-multipart>=0.0.9
+httpx>=0.27.0
