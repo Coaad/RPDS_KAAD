@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RDPS·KAAD — Security Guardian Setup</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap');
+
+        :root {
+            --c-bg: #020c18;
+            --c-surface: rgba(0, 245, 255, 0.04);
+            --c-border: rgba(0, 245, 255, 0.12);
+            --c-cyan: #00f5ff;
+            --c-green: #a6ff45;
+            --c-red: #ff4c4c;
+            --c-text: #cee8ff;
+            --c-muted: rgba(206, 232, 255, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        body {
+            background: var(--c-bg);
+            color: var(--c-text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ── Animated Background ─────────────────────────────────── */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridDrift 30s linear infinite;
+        }
+
+        @keyframes gridDrift {
+            to {
+                background-position: 40px 40px;
+            }
+        }
+
+        /* Radial glow at top */
+        .bg-glow {
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(0, 245, 255, 0.10) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Layout ──────────────────────────────────────────────── */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        /* ── Navbar ──────────────────────────────────────────────── */
+        nav {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--c-border);
+            gap: 12px;
+        }
+
+        .nav-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--c-cyan);
+            letter-spacing: 2px;
+        }
+
+        .nav-tag {
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid var(--c-cyan);
+            color: var(--c-cyan);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .nav-right {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--c-muted);
+        }
+
+        /* ── Hero ────────────────────────────────────────────────── */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr minmax(280px, 380px);
+            gap: 32px;
+            align-items: center;
+            padding: 60px 0 48px;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--c-cyan);
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--c-cyan), #fff 60%, var(--c-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-body {
+            font-size: 15px;
+            color: var(--c-muted);
+            line-height: 1.65;
+            margin-bottom: 28px;
+        }
+
+        .btn-start {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.15), rgba(0, 100, 140, 0.25));
+            border: 1.5px solid var(--c-cyan);
+            color: var(--c-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: box-shadow 0.3s, background 0.3s;
+        }
+
+        .btn-start:hover {
+            box-shadow: 0 0 28px rgba(0, 245, 255, 0.35);
+            background: rgba(0, 245, 255, 0.2);
+        }
+
+        /* Hero 3D Canvas */
+        #hero-canvas {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 16px;
+            border: 1px solid var(--c-border);
+            background: radial-gradient(ellipse at 50% 40%, rgba(0, 245, 255, 0.06), transparent 70%);
+        }
+
+        /* ── Steps ───────────────────────────────────────────────── */
+        .steps-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--c-muted);
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .step-card {
+            background: var(--c-surface);
+            border: 1px solid var(--c-border);
+            border-radius: 12px;
+            padding: 24px 20px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--step-color, var(--c-cyan)), transparent);
+        }
+
+        .step-card:hover {
+            border-color: var(--step-color, var(--c-cyan));
+            box-shadow: 0 0 20px color-mix(in srgb, var(--step-color, var(--c-cyan)) 20%, transparent);
+        }
+
+        .step-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            color: var(--step-color, var(--c-cyan));
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .step-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .step-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            color: var(--c-text);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .step-body {
+            font-size: 12px;
+            color: var(--c-muted);
+            line-height: 1.55;
+        }
+
+        /* ── Feedback section ────────────────────────────────────── */
+        .feedback-hero {
+            background: var(--c-surface);
+            border: 1px solid var(--c-border);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feedback-hero::before {
+            content: 'FEEDBACK';
+            position: absolute;
+            right: -20px;
+            top: -10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 80px;
+            font-weight: 900;
+            color: rgba(0, 245, 255, 0.03);
+            pointer-events: none;
+            letter-spacing: 4px;
+        }
+
+        /* Animated canvas inside feedback section */
+        #feedback-hero-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .feedback-hero-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .feedback-hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--c-cyan), var(--c-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .feedback-hero-sub {
+            font-size: 14px;
+            color: var(--c-muted);
+            margin-bottom: 24px;
+            max-width: 480px;
+            line-height: 1.6;
+        }
+
+        .feedback-flow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .flow-step {
+            text-align: center;
+            padding: 16px 12px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            border: 1px solid var(--c-border);
+        }
+
+        .flow-icon {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .flow-label {
+            font-size: 11px;
+            color: var(--c-muted);
+        }
+
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--c-cyan);
+            font-size: 18px;
+            opacity: 0.5;
+        }
+
+        .feedback-grid-outer {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* ── Spec table ──────────────────────────────────────────── */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .spec-item {
+            background: var(--c-surface);
+            border: 1px solid var(--c-border);
+            border-radius: 8px;
+            padding: 14px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .spec-icon {
+            font-size: 20px;
+        }
+
+        .spec-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--c-text);
+            margin-bottom: 4px;
+        }
+
+        .spec-body {
+            font-size: 11px;
+            color: var(--c-muted);
+            line-height: 1.4;
+        }
+
+        /* ── Footer ──────────────────────────────────────────────── */
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid var(--c-border);
+            font-size: 11px;
+            color: var(--c-muted);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        footer span {
+            color: var(--c-cyan);
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 26px;
+            }
+
+            .feedback-flow {
+                grid-template-columns: 1fr;
+            }
+
+            .feedback-grid-outer {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <!-- ── Navbar ── -->
+        <nav>
+            <div class="nav-logo">RDPS·KAAD</div>
+            <div class="nav-tag">v1.0.0</div>
+            <div class="nav-right">Security Guardian · Web3 Edition</div>
+        </nav>
+
+        <!-- ── Hero ── -->
+        <div class="hero">
+            <div>
+                <div class="hero-eyebrow">// KAAD · CYBER INTELLIGENCE CORE</div>
+                <h1 class="hero-title">Your AI Security<br />Guardian is Ready</h1>
+                <p class="hero-body">
+                    RDPS·KAAD monitors every URL you visit in real time using a
+                    Character-Level CNN + Lexical Tree Ensemble. Your 3D robot assistant
+                    on-screen reacts physically to threats — turning red and blocking
+                    suspicious actions before they can harm you.
+                </p>
+                <a class="btn-start" href="#steps" id="btn-get-started">
+                    <span>🚀</span> Get Started
+                </a>
+            </div>
+            <!-- Three.js robot preview canvas -->
+            <canvas id="hero-canvas"></canvas>
+        </div>
+
+        <!-- ── Steps ── -->
+        <div class="steps-title">// HOW IT WORKS</div>
+        <div class="steps" id="steps">
+            <div class="step-card" style="--step-color:#00f5ff">
+                <div class="step-num">01 · IDLE</div>
+                <div class="step-icon">🛡️</div>
+                <div class="step-title">Guardian Mode</div>
+                <div class="step-body">
+                    The robot floats in your browser corner, quietly scanning every navigation
+                    and DOM event. Score 0–34 = safe. Robot glows cyan.
+                </div>
+            </div>
+            <div class="step-card" style="--step-color:#a6ff45">
+                <div class="step-num">02 · SCANNING</div>
+                <div class="step-icon">🔍</div>
+                <div class="step-title">Analysis Mode</div>
+                <div class="step-body">
+                    On a suspicious signal (high entropy, typo-squat domain, password form),
+                    the robot turns green and starts spinning its scan ring. Score 35–69.
+                </div>
+            </div>
+            <div class="step-card" style="--step-color:#ff4c4c">
+                <div class="step-num">03 · CRISIS</div>
+                <div class="step-icon">🚨</div>
+                <div class="step-title">Crisis Mode</div>
+                <div class="step-body">
+                    Score ≥ 70. Robot turns red, shakes rapidly, and activates a physical
+                    blocker overlay to interrupt dangerous actions. A notification fires.
+                </div>
+            </div>
+            <div class="step-card" style="--step-color:#c77dff">
+                <div class="step-num">04 · WEB3</div>
+                <div class="step-icon">🔐</div>
+                <div class="step-title">Web3 Protection</div>
+                <div class="step-body">
+                    Intercepts <code>window.ethereum</code> calls. Detects
+                    <code>setApprovalForAll</code>, unlimited approvals, and permit
+                    signatures before your wallet confirms them.
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════
+         FEEDBACK SECTION — full-width futuristic panel
+    ══════════════════════════════════════════════════════ -->
+        <div class="feedback-hero">
+            <canvas id="feedback-hero-canvas"></canvas>
+            <div class="feedback-hero-inner">
+                <div class="feedback-hero-title">⟁ TEACH THE AI</div>
+                <div class="feedback-hero-sub">
+                    Every correction you submit trains the KAAD CNN model.
+                    Wrong verdict? One click sends your label to the backend's
+                    online-learning pipeline — making the Guardian smarter with
+                    every user.
+                </div>
+
+                <!-- Flow diagram: Extension → Backend → Model -->
+                <div class="feedback-grid-outer">
+                    <div class="feedback-flow" style="grid-template-columns:1fr aotu 1fr auto 1fr">
+                        <div class="flow-step">
+                            <div class="flow-icon">🖱️</div>
+                            <div class="flow-label">You click<br />"Flag Phishing"</div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-icon">⚡</div>
+                            <div class="flow-label">Extension sends<br />label + URL</div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🧠</div>
+                            <div class="flow-label">Backend logs to<br />feedback_log.jsonl</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:16px; font-size:12px; color: var(--c-muted);">
+                    ↳ Logged entries feed the next <strong style="color:var(--c-cyan)">prepare_and_train.py</strong>
+                    run,
+                    updating the CNN + Tree ensemble without restarting the service.
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Spec Grid ── -->
+        <div class="spec-grid">
+            <div class="spec-item">
+                <div class="spec-icon">🤖</div>
+                <div>
+                    <div class="spec-title">Character-Level CNN</div>
+                    <div class="spec-body">PyTorch · 3 parallel kernel sizes (3,5,7) · calibrated temperature scaling
+                    </div>
+                </div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-icon">🌳</div>
+                <div>
+                    <div class="spec-title">Lexical Tree Ensemble</div>
+                    <div class="spec-body">LightGBM + 24 structural features · entropy, TLD risk, homoglyphs</div>
+                </div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-icon">🚫</div>
+                <div>
+                    <div class="spec-title">Live Blacklist</div>
+                    <div class="spec-body">OpenPhish feed · auto-refresh every hour · 200K URL cache</div>
+                </div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-icon">⛓️</div>
+                <div>
+                    <div class="spec-title">Web3 Interception</div>
+                    <div class="spec-body">Hooks window.ethereum · detects ERC-20 approvals & drain attacks</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <span>RDPS · KAAD</span> — Cyber Intelligence Core &nbsp;·&nbsp; v1.0.0
+            &nbsp;·&nbsp; Architect: KAAD (King Aksharaditya Deolia)
+        </footer>
+    </div><!-- /container -->
+
+    <!-- ── Three.js hero robot (uses vendor/three.min.js if needed, else inline) ── -->
+    <script src="vendor/three.min.js"></script>
+    <script>
+        (function () {
+            const canvas = document.getElementById('hero-canvas');
+            if (!window.THREE || !canvas) return;
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+            renderer.setClearColor(0, 0);
+
+            function resize() {
+                const w = canvas.offsetWidth, h = canvas.offsetHeight;
+                renderer.setSize(w, h, false);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+            }
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+            camera.position.set(0, 40, 220);
+            camera.lookAt(0, 20, 0);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+            const key = new THREE.DirectionalLight(0xffffff, 0.9);
+            key.position.set(100, 150, 120);
+            scene.add(key);
+            const rim = new THREE.DirectionalLight(0x00f5ff, 0.5);
+            rim.position.set(-120, 60, 80);
+            scene.add(rim);
+
+            // Build robot (same geometry as content script)
+            const bodyMat = new THREE.MeshStandardMaterial({ color: 0x39d2ff, flatShading: true });
+            const headMat = new THREE.MeshStandardMaterial({ color: 0x9ef9ff, flatShading: true });
+            const limbMat = new THREE.MeshStandardMaterial({ color: 0x1c6a94, flatShading: true });
+            const eyeMat = new THREE.MeshBasicMaterial({ color: 0x00f5ff });
+            const tipMat = new THREE.MeshStandardMaterial({ color: 0x00f5ff, emissive: 0x003d4a, flatShading: true });
+
+            const rig = new THREE.Group();
+            scene.add(rig);
+
+            rig.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(56, 66, 38), bodyMat), { position: new THREE.Vector3(0, 0, 0) }));
+            const head = new THREE.Mesh(new THREE.BoxGeometry(50, 38, 34), headMat);
+            head.position.set(0, 52, 2); rig.add(head);
+            [-12, 12].forEach(x => { const e = new THREE.Mesh(new THREE.BoxGeometry(8, 8, 3), eyeMat.clone()); e.position.set(x, 55, 20); rig.add(e); });
+            [-40, 40].forEach((x, i) => { const a = new THREE.Mesh(new THREE.BoxGeometry(14, 46, 14), limbMat); a.position.set(x, 4, 0); rig.add(a); });
+            [-13, 13].forEach(x => { const l = new THREE.Mesh(new THREE.BoxGeometry(16, 34, 16), limbMat); l.position.set(x, -50, 0); rig.add(l); });
+            const stem = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 16, 6), limbMat);
+            stem.position.set(0, 80, 0); rig.add(stem);
+            const tip = new THREE.Mesh(new THREE.OctahedronGeometry(5, 0), tipMat);
+            tip.position.set(0, 90, 0); rig.add(tip);
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(50, 2.8, 8, 48),
+                new THREE.MeshBasicMaterial({ color: 0x00fff0, transparent: true, opacity: 0.85 }));
+            ring.rotation.x = Math.PI / 2; ring.position.y = 12;
+            rig.add(ring);
+
+            // State cycling for demo
+            const STATES = ['IDLE', 'SCANNING', 'CRISIS'];
+            let stateIdx = 0, stateTimer = 0;
+            let t = 0;
+
+            function applyState(state) {
+                if (state === 'IDLE') {
+                    bodyMat.color.setHex(0x39d2ff); headMat.color.setHex(0x9ef9ff);
+                    limbMat.color.setHex(0x1c6a94); ring.visible = false;
+                    rim.color.setHex(0x00f5ff);
+                } else if (state === 'SCANNING') {
+                    bodyMat.color.setHex(0x74d85d); headMat.color.setHex(0xbff79f);
+                    limbMat.color.setHex(0x2e7a26); ring.visible = true;
+                    rim.color.setHex(0xa6ff45);
+                } else {
+                    bodyMat.color.setHex(0xff4c4c); headMat.color.setHex(0xff8b8b);
+                    limbMat.color.setHex(0x7d1f1f); ring.visible = false;
+                    rim.color.setHex(0xff4c4c);
+                }
+            }
+
+            applyState('IDLE');
+            resize();
+            new ResizeObserver(resize).observe(canvas);
+
+            let last = 0;
+            function animate(ts) {
+                requestAnimationFrame(animate);
+                const dt = Math.min((ts - last) / 1000, 0.05); last = ts; t += dt;
+                stateTimer += dt;
+                if (stateTimer > 3.5) {
+                    stateTimer = 0; stateIdx = (stateIdx + 1) % STATES.length;
+                    applyState(STATES[stateIdx]);
+                }
+
+                const s = STATES[stateIdx];
+                if (s === 'IDLE') {
+                    rig.position.y = Math.sin(t * 1.4) * 6;
+                    rig.rotation.y = Math.sin(t * 0.7) * 0.25;
+                } else if (s === 'SCANNING') {
+                    rig.position.y = Math.sin(t * 2.2) * 8;
+                    rig.rotation.y = t * 0.8;
+                    ring.rotation.z += dt * 2.5;
+                } else {
+                    rig.position.x = Math.sin(t * 18) * 3;
+                    rig.position.y = Math.sin(t * 14) * 3;
+                    rig.rotation.y = Math.sin(t * 6) * 0.2;
+                }
+                tip.scale.setScalar(1 + Math.sin(t * 3) * 0.18);
+                renderer.render(scene, camera);
+            }
+            animate(0);
+        })();
+    </script>
+
+    <!-- ── Futuristic feedback canvas (full-width, more dramatic) ── -->
+    <script>
+        (function () {
+            const canvas = document.getElementById('feedback-hero-canvas');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = canvas.offsetWidth || canvas.parentElement.offsetWidth;
+                canvas.height = canvas.offsetHeight || canvas.parentElement.offsetHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const COLORS = ['#00f5ff', '#a6ff45', '#c77dff', '#ff4c4c'];
+            const N = 70;
+            const pts = Array.from({ length: N }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                r: Math.random() * 1.6 + 0.3,
+                a: Math.random() * 0.5 + 0.15,
+                phase: Math.random() * Math.PI * 2,
+                color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            }));
+
+            let t = 0;
+            function draw() {
+                requestAnimationFrame(draw);
+                t += 0.012;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // background gradient sweep
+                const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                g.addColorStop(0, 'rgba(0,245,255,0.04)');
+                g.addColorStop(0.5, 'rgba(199,125,255,0.03)');
+                g.addColorStop(1, 'rgba(0,245,255,0.04)');
+                ctx.fillStyle = g; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // hex data stream
+                for (let col = 0; col < 16; col++) {
+                    const x = (col / 15) * canvas.width;
+                    const y = ((t * 15 * (col % 3 + 1) * 0.25) % (canvas.height + 20)) - 10;
+                    ctx.font = '9px monospace';
+                    ctx.fillStyle = `rgba(0,245,255,${0.06 + (col % 3) * 0.02})`;
+                    ctx.fillText(Math.floor(Math.random() * 0xffff).toString(16).padStart(4, '0'), x, y);
+                }
+
+                // scanlines
+                for (let k = 0; k < 4; k++) {
+                    const y = ((t * 18 * (k * 0.7 + 0.5)) % canvas.height);
+                    const sg = ctx.createLinearGradient(0, y - 8, 0, y + 8);
+                    sg.addColorStop(0, 'transparent');
+                    sg.addColorStop(0.5, `rgba(0,245,255,${0.06 - k * 0.012})`);
+                    sg.addColorStop(1, 'transparent');
+                    ctx.fillStyle = sg; ctx.fillRect(0, y - 8, canvas.width, 16);
+                }
+
+                // particles + connections
+                for (let i = 0; i < N; i++) {
+                    const p = pts[i];
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+                    if (p.y < 0) p.y = canvas.height;
+                    if (p.y > canvas.height) p.y = 0;
+                    p.phase += 0.035;
+
+                    for (let j = i + 1; j < N; j++) {
+                        const q = pts[j];
+                        const d = Math.hypot(p.x - q.x, p.y - q.y);
+                        if (d < 60) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(0,245,255,${0.07 * (1 - d / 60)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    const pulse = Math.sin(p.phase) * 0.28 + 0.72;
+                    const col = p.color;
+                    const alpha = p.a * pulse;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r * pulse, 0, Math.PI * 2);
+                    ctx.fillStyle = col + Math.round(alpha * 255).toString(16).padStart(2, '0');
+                    ctx.fill();
+                }
+
+                // Central pulsing hexagon
+                const cx = canvas.width / 2, cy = canvas.height / 2;
+                const hex = 30 + Math.sin(t * 2) * 6;
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    const angle = (i * Math.PI) / 3 + t * 0.3;
+                    i === 0
+                        ? ctx.moveTo(cx + hex * Math.cos(angle), cy + hex * Math.sin(angle))
+                        : ctx.lineTo(cx + hex * Math.cos(angle), cy + hex * Math.sin(angle));
+                }
+                ctx.closePath();
+                ctx.strokeStyle = `rgba(0,245,255,${0.15 + Math.sin(t * 2) * 0.05})`;
+                ctx.lineWidth = 1.5; ctx.stroke();
+            }
+            draw();
+        })();
+    </script>
+</body>
+
+</html>

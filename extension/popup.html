@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDPS·KAAD Security</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap');
+
+    :root {
+      --c-bg: #030b14;
+      --c-surface: rgba(0,245,255,0.04);
+      --c-border: rgba(0,245,255,0.14);
+      --c-cyan: #00f5ff;
+      --c-green: #a6ff45;
+      --c-red: #ff4c4c;
+      --c-text: #cee8ff;
+      --c-muted: rgba(206,232,255,0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 340px; background: var(--c-bg); color: var(--c-text);
+      font-family: 'Inter', sans-serif; font-size: 13px;
+      overflow-x: hidden;
+    }
+
+    /* ── Header ─────────────────────────────────────────────── */
+    .header {
+      background: linear-gradient(135deg, rgba(0,245,255,0.12), rgba(0,80,120,0.18));
+      border-bottom: 1px solid var(--c-border);
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .header-logo {
+      font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700;
+      color: var(--c-cyan); letter-spacing: 1px;
+    }
+    .header-sub { font-size: 10px; color: var(--c-muted); }
+    .header-badge {
+      margin-left: auto; background: rgba(0,245,255,0.1);
+      border: 1px solid var(--c-cyan); border-radius: 4px;
+      padding: 2px 8px; font-size: 10px; color: var(--c-cyan);
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* ── Robot State Badge ──────────────────────────────────── */
+    #robot-state-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 20px; font-weight: 700;
+      font-family: 'Orbitron', sans-serif; font-size: 11px;
+      border: 1.5px solid var(--badge-color, var(--c-cyan));
+      color: var(--badge-color, var(--c-cyan));
+      background: color-mix(in srgb, var(--badge-color, var(--c-cyan)) 10%, transparent);
+      --badge-color: #00f5ff;
+    }
+
+    /* ── Gauge ──────────────────────────────────────────────── */
+    .gauge-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 18px 0 10px;
+      background: var(--c-surface);
+      border-bottom: 1px solid var(--c-border);
+    }
+    .gauge-row { display: flex; align-items: center; gap: 18px; }
+    svg.gauge { overflow: visible; }
+    #gauge-arc {
+      fill: none; stroke-width: 7; stroke-linecap: round;
+      stroke-dasharray: 276.46; stroke-dashoffset: 276.46;
+      transition: stroke-dashoffset 0.8s cubic-bezier(.4,0,.2,1), stroke 0.5s;
+    }
+    .gauge-track { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 7; }
+    #gauge-score {
+      font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 700;
+      text-align: center; transition: color 0.5s;
+    }
+    .gauge-label { font-size: 10px; color: var(--c-muted); text-align: center; }
+
+    /* ── Info Grid ──────────────────────────────────────────── */
+    .info-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--c-border);
+      border-top: 1px solid var(--c-border);
+    }
+    .info-cell {
+      background: var(--c-bg); padding: 8px 12px;
+    }
+    .info-cell-label { font-size: 10px; color: var(--c-muted); margin-bottom: 2px; }
+    .info-cell-value { font-size: 12px; font-weight: 600; }
+
+    /* ── Verdict chips ──────────────────────────────────────── */
+    #verdict-chip {
+      display: inline-block; padding: 2px 8px; border-radius: 4px;
+      font-size: 11px; font-weight: 700; font-family: 'Orbitron', sans-serif;
+    }
+    .verdict-safe        { background: rgba(166,255,69,.15); color: #a6ff45; border: 1px solid #a6ff45; }
+    .verdict-suspicious  { background: rgba(255,190,50,.12); color: #ffc842; border: 1px solid #ffc842; }
+    .verdict-high-risk   { background: rgba(255,120,0,.14);  color: #ff8c2a; border: 1px solid #ff8c2a; }
+    .verdict-critical    { background: rgba(255,50,50,.18);  color: #ff4c4c; border: 1px solid #ff4c4c; }
+    .verdict-error       { background: rgba(150,150,150,.1); color: #aaa;    border: 1px solid #555; }
+
+    /* ── Threat list ────────────────────────────────────────── */
+    .threats-section { padding: 10px 16px; border-bottom: 1px solid var(--c-border); }
+    .section-title { font-size: 10px; color: var(--c-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    #threat-list { list-style: none; }
+    #threat-list li {
+      font-size: 11px; padding: 3px 0; padding-left: 14px; position: relative; color: var(--c-text);
+    }
+    #threat-list li::before { content: "›"; position: absolute; left: 0; color: var(--c-cyan); }
+
+    /* ── URL strip ──────────────────────────────────────────── */
+    .url-strip {
+      padding: 6px 16px; background: rgba(0,245,255,0.03);
+      border-bottom: 1px solid var(--c-border);
+      font-size: 10px; color: var(--c-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .url-strip span { color: var(--c-cyan); }
+
+    /* ═══════════════════════════════════════════════════════════
+       FEEDBACK SECTION — futuristic design with animated canvas
+    ═══════════════════════════════════════════════════════════ */
+    .feedback-section {
+      position: relative; overflow: hidden;
+      border-top: 1px solid var(--c-border);
+    }
+
+    /* Animated particle canvas background for the feedback section */
+    #feedback-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0.55; pointer-events: none; z-index: 0;
+    }
+
+    .feedback-inner {
+      position: relative; z-index: 1;
+      padding: 14px 16px 16px;
+    }
+
+    .feedback-title {
+      font-family: 'Orbitron', sans-serif; font-size: 11px;
+      color: var(--c-cyan); letter-spacing: 1.5px; margin-bottom: 4px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .feedback-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--c-cyan), transparent);
+      opacity: 0.4;
+    }
+
+    .feedback-subtitle { font-size: 10px; color: var(--c-muted); margin-bottom: 10px; }
+
+    /* Textarea */
+    #feedback-comment {
+      width: 100%; background: rgba(0,245,255,0.04);
+      border: 1px solid var(--c-border); border-radius: 6px;
+      color: var(--c-text); font-family: 'Inter', sans-serif;
+      font-size: 11px; padding: 8px 10px; resize: none;
+      outline: none; transition: border-color 0.25s;
+      margin-bottom: 10px;
+    }
+    #feedback-comment:focus { border-color: rgba(0,245,255,0.5); }
+    #feedback-comment::placeholder { color: var(--c-muted); }
+
+    /* Feedback buttons */
+    .feedback-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fb-btn {
+      padding: 8px; border-radius: 6px; border: 1.5px solid;
+      font-family: 'Orbitron', sans-serif; font-size: 10px;
+      font-weight: 700; letter-spacing: 0.5px; cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.25s, background 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .fb-btn::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .fb-btn:hover::after { opacity: 1; }
+    .fb-btn:active { transform: scale(0.96); }
+
+    #btn-safe {
+      background: rgba(166,255,69,0.08); border-color: var(--c-green);
+      color: var(--c-green);
+    }
+    #btn-safe:hover {
+      background: rgba(166,255,69,0.18);
+      box-shadow: 0 0 14px rgba(166,255,69,0.3);
+    }
+    #btn-phishing {
+      background: rgba(255,76,76,0.08); border-color: var(--c-red);
+      color: var(--c-red);
+    }
+    #btn-phishing:hover {
+      background: rgba(255,76,76,0.18);
+      box-shadow: 0 0 14px rgba(255,76,76,0.3);
+    }
+
+    /* Status message */
+    .feedback-status { min-height: 18px; font-size: 10px; margin-top: 8px; text-align: center; transition: color 0.3s; }
+    .feedback-status.sending  { color: var(--c-muted); }
+    .feedback-status.success  { color: var(--c-green); }
+    .feedback-status.error    { color: var(--c-red); }
+
+    /* ── Footer ─────────────────────────────────────────────── */
+    .footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 14px; border-top: 1px solid var(--c-border);
+      background: rgba(0,0,0,0.2);
+    }
+    .footer-ver { font-size: 9px; color: var(--c-muted); font-family: 'Orbitron', sans-serif; }
+    #btn-open-onboarding {
+      background: none; border: 1px solid var(--c-border);
+      color: var(--c-muted); border-radius: 4px;
+      font-size: 9px; cursor: pointer; padding: 3px 8px;
+      transition: border-color 0.2s, color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    #btn-open-onboarding:hover { border-color: var(--c-cyan); color: var(--c-cyan); }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <div class="header">
+    <div>
+      <div class="header-logo">RDPS·KAAD</div>
+      <div class="header-sub">Cyber Intelligence Core</div>
+    </div>
+    <div class="header-badge">MV3</div>
+  </div>
+
+  <!-- ── Gauge section ── -->
+  <div class="gauge-wrap">
+    <div class="gauge-row">
+      <svg class="gauge" width="100" height="100" viewBox="0 0 100 100">
+        <circle class="gauge-track" cx="50" cy="50" r="44"/>
+        <path id="gauge-arc"
+          d="M 50,6 A 44 44 0 1 1 49.999 6"
+          stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div id="gauge-score">--</div>
+        <div class="gauge-label">Risk Score</div>
+        <div style="margin-top:6px">
+          <div id="robot-state-badge">🛡 IDLE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Meta grid ── -->
+  <div class="info-grid">
+    <div class="info-cell">
+      <div class="info-cell-label">Verdict</div>
+      <div class="info-cell-value"><span id="verdict-chip" class="verdict-safe">SAFE</span></div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-label">Confidence</div>
+      <div class="info-cell-value" id="confidence-val">—</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-label">Last Scan</div>
+      <div class="info-cell-value" id="scan-time">—</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-label">Engine</div>
+      <div class="info-cell-value" style="font-size:10px">KAAD-CNN+Tree</div>
+    </div>
+  </div>
+
+  <!-- ── URL ── -->
+  <div class="url-strip">
+    <span>🌐</span> <span id="scan-url">—</span>
+  </div>
+
+  <!-- ── Threat factors ── -->
+  <div class="threats-section">
+    <div class="section-title">Threat Signals</div>
+    <ul id="threat-list">
+      <li style="opacity:.5">No threats detected</li>
+    </ul>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       FEEDBACK SECTION – futuristic particle background
+  ══════════════════════════════════════════════════════════ -->
+  <div class="feedback-section">
+    <canvas id="feedback-canvas"></canvas>
+
+    <div class="feedback-inner">
+      <div class="feedback-title">⟁ TEACH THE AI</div>
+      <div class="feedback-subtitle">Wrong verdict? Train the model with your feedback.</div>
+
+      <textarea id="feedback-comment" rows="2"
+        placeholder="Optional: explain why this site is safe or malicious…"></textarea>
+
+      <div class="feedback-buttons">
+        <button id="btn-safe" class="fb-btn">✓ Confirm Safe</button>
+        <button id="btn-phishing" class="fb-btn">⚠ Flag Phishing</button>
+      </div>
+      <div id="feedback-status" class="feedback-status"></div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="footer">
+    <div class="footer-ver">KAAD v1.0.0</div>
+    <button id="btn-open-onboarding">📖 Tutorial</button>
+  </div>
+
+  <script src="dist/popup.js"></script>
+
+  <!-- ── Futuristic canvas animation (self-contained, no deps) ── -->
+  <script>
+    (function() {
+      const canvas = document.getElementById('feedback-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        const section = canvas.parentElement;
+        canvas.width = section.offsetWidth;
+        canvas.height = section.offsetHeight;
+      }
+      resize();
+
+      // Particles
+      const N = 48;
+      const particles = Array.from({ length: N }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.4 + 0.4,
+        alpha: Math.random() * 0.6 + 0.2,
+        pulse: Math.random() * Math.PI * 2,
+        color: Math.random() > 0.6 ? '#00f5ff' : (Math.random() > 0.5 ? '#a6ff45' : '#ff4c4c'),
+      }));
+
+      // Grid lines
+      const GRID_COLS = 8;
+      const GRID_ROWS = 4;
+
+      let raf;
+      let t = 0;
+
+      function draw() {
+        raf = requestAnimationFrame(draw);
+        t += 0.016;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw subtle grid
+        ctx.strokeStyle = 'rgba(0,245,255,0.06)';
+        ctx.lineWidth = 0.5;
+        const cw = canvas.width / GRID_COLS;
+        const ch = canvas.height / GRID_ROWS;
+        for (let i = 0; i <= GRID_COLS; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i * cw, 0);
+          ctx.lineTo(i * cw, canvas.height);
+          ctx.stroke();
+        }
+        for (let j = 0; j <= GRID_ROWS; j++) {
+          ctx.beginPath();
+          ctx.moveTo(0, j * ch);
+          ctx.lineTo(canvas.width, j * ch);
+          ctx.stroke();
+        }
+
+        // Data-stream scanlines
+        for (let k = 0; k < 3; k++) {
+          const y = ((t * 22 * (k + 1) * 0.3) % canvas.height);
+          const g = ctx.createLinearGradient(0, y - 6, 0, y + 6);
+          g.addColorStop(0, 'transparent');
+          g.addColorStop(0.5, `rgba(0,245,255,${0.07 - k * 0.02})`);
+          g.addColorStop(1, 'transparent');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, y - 6, canvas.width, 12);
+        }
+
+        // Draw connections then particles
+        for (let i = 0; i < N; i++) {
+          const p = particles[i];
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+          p.pulse += 0.04;
+
+          // Connect nearby particles
+          for (let j = i + 1; j < N; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x, dy = p.y - q.y;
+            const d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 50) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(0,245,255,${0.08 * (1 - d / 50)})`;
+              ctx.lineWidth = 0.5;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+
+          // Draw particle
+          const pulse = (Math.sin(p.pulse) * 0.3 + 0.7);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * pulse, 0, Math.PI * 2);
+          ctx.fillStyle = p.color.replace(')', `,${p.alpha * pulse})`).replace('rgb', 'rgba');
+          ctx.fill();
+        }
+
+        // Glowing hex code rain (futuristic text)
+        ctx.font = '8px monospace';
+        ctx.fillStyle = 'rgba(0,245,255,0.12)';
+        for (let c = 0; c < 5; c++) {
+          const col = (c * 62 + t * 14) % canvas.width;
+          const row = (t * 10 * (c + 1) * 0.4) % canvas.height;
+          ctx.fillText(Math.floor(Math.random() * 0xff).toString(16).padStart(2, '0'), col, row);
+        }
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>

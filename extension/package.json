@@ -1,0 +1,19 @@
+{
+    "name": "rdps-kaad-extension",
+    "version": "1.0.0",
+    "description": "RDPS_KAAD Security Guardian — Chrome Extension",
+    "private": true,
+    "scripts": {
+        "build": "npx tsx build.ts",
+        "dev": "npx tsx build.ts"
+    },
+    "devDependencies": {
+        "@types/chrome": "^0.0.270",
+        "@types/three": "^0.163.0",
+        "terser": "^5.31.0",
+        "three": "^0.163.0",
+        "tsx": "^4.7.2",
+        "typescript": "^5.4.5",
+        "vite": "^5.2.12"
+    }
+}

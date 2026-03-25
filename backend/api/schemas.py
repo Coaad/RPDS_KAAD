@@ -3,7 +3,7 @@ RPDS – API Schemas
 Pydantic v2 request/response models.
 """
 from __future__ import annotations
-from typing import Any
+from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -81,3 +81,61 @@ class HealthResponse(BaseModel):
     online: bool
     model_version: str
     architect: str
+
+
+# ── Extension-Optimised Schemas ────────────────────────────────────────────────
+
+class ExtensionAnalyzeRequest(BaseModel):
+    """Single-URL, low-latency request from the browser extension."""
+    urls: list[str] = Field(
+        ...,
+        min_length=1,
+        max_length=1,
+        description="Exactly one URL to score in real time.",
+    )
+    micro_details: Optional[dict[str, Any]] = Field(
+        default=None,
+        description="Pre-computed heuristics from the content script (entropy, typo-squat, wallet signals).",
+    )
+    source: str = Field(default="rdps_kaad_extension")
+
+    @field_validator("urls")
+    @classmethod
+    def validate_urls(cls, v: list[str]) -> list[str]:
+        for url in v:
+            if len(url) > config.MAX_URL_LENGTH:
+                raise ValueError(
+                    f"URL exceeds maximum length of {config.MAX_URL_LENGTH} characters."
+                )
+        return v
+
+
+RobotStateT = Literal["IDLE", "SCANNING", "CRISIS"]
+
+
+class ExtensionAnalyzeResponse(BaseModel):
+    """Enriched single-URL response consumed by the extension content script."""
+    robot_state: RobotStateT
+    risk_score_pct: int = Field(ge=0, le=100, description="Final risk score 0–100.")
+    final_verdict: str
+    confidence_class: str
+    threat_summary: list[str] = Field(default_factory=list, description="Top 3 threat factors.")
+    analysis_time_ms: float
+    model_version: str
+    source: str
+
+
+# ── Feedback / Online-Learning Schemas ─────────────────────────────────────────
+
+class FeedbackRequest(BaseModel):
+    """User-reported correction submitted via extension popup or web UI."""
+    url: str = Field(..., min_length=1, max_length=config.MAX_URL_LENGTH)
+    verdict_override: Literal["SAFE", "SUSPICIOUS", "PHISHING", "UNKNOWN"]
+    user_label: Literal["safe", "phishing", "unknown"]
+    source: str = Field(default="extension_popup")
+    comment: Optional[str] = Field(default=None, max_length=512)
+
+
+class FeedbackResponse(BaseModel):
+    status: Literal["logged", "error"]
+    message: str

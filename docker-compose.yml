@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  rdps_backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: rdps-kaad-backend:local
+    container_name: rdps_kaad_api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist model artifacts and feedback log between restarts
+      - ./backend/models:/app/models:ro
+      - ./backend/data:/app/data
+      - ./backend/logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+networks:
+  default:
+    name: rdps_kaad_network
