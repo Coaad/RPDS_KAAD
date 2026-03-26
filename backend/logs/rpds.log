@@ -402,3 +402,12 @@
 {"online": true, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-18T13:28:51.385108Z"}
 {"online": false, "event": "connectivity_changed", "level": "info", "logger": "connectivity", "timestamp": "2026-03-18T13:29:51.510459Z"}
 {"event": "rpds_shutdown", "level": "info", "logger": "main", "timestamp": "2026-03-18T13:58:01.970742Z"}
+{"version": "KAAD-1.1.0", "architect": "KAAD (King Aksharaditya Deolia)", "event": "rpds_startup", "level": "info", "logger": "main", "timestamp": "2026-03-26T15:09:38.385839Z"}
+{"online": true, "event": "connectivity_check", "level": "info", "logger": "connectivity", "timestamp": "2026-03-26T15:09:39.041421Z"}
+{"count": 100003, "event": "whitelist_loaded", "level": "info", "logger": "engines.whitelist_engine", "timestamp": "2026-03-26T15:09:39.081497Z"}
+{"T": 0.6751, "event": "cnn_temperature_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-26T15:09:39.089069Z"}
+{"path": "E:\\tools_cyber\\cyber_project\\RDPS_KAAD\\backend\\models\\cnn_model.pt", "event": "cnn_model_loaded", "level": "info", "logger": "engines.cnn_engine", "timestamp": "2026-03-26T15:09:39.135935Z"}
+{"type": "lightgbm_sklearn", "path": "E:\\tools_cyber\\cyber_project\\RDPS_KAAD\\backend\\models\\tree_model.pkl", "event": "tree_model_loaded", "level": "info", "logger": "engines.tree_engine", "timestamp": "2026-03-26T15:09:48.582045Z"}
+{"count": 300, "event": "blacklist_updated", "level": "info", "logger": "engines.blacklist_engine", "timestamp": "2026-03-26T15:09:50.301917Z"}
+{"cnn": true, "tree": true, "blacklist": true, "online": true, "event": "rpds_ready", "level": "info", "logger": "main", "timestamp": "2026-03-26T15:09:50.307374Z"}
+{"event": "rpds_shutdown", "level": "info", "logger": "main", "timestamp": "2026-03-26T15:34:56.403882Z"}
