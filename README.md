@@ -145,7 +145,7 @@ POST /api/v1/analyze
 ```json
 {
   "engine": "RPDS – KAAD CORE",
-  "architect": "KAAD (King Aksharaditya Deolia)",
+  "architect": "KAAD",
   "mode": "online",
   "url": "http://suspicious-site.tk/login",
   "final_verdict": "HIGH RISK",
