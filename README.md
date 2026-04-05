@@ -1,6 +1,6 @@
 # RPDS – Real-Time Phishing & Web Threat Detection System
 ### KAAD Cyber Intelligence Core · Mini Brain #1
-**Architect:** KAAD (Aksharaditya Deolia) · **Model Version:** KAAD-1.1.0
+**Architect:** KAAD · **Model Version:** KAAD-1.1.0
 
 ---
 
