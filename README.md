@@ -194,4 +194,3 @@ POST /api/v1/analyze
 | Recall | > 97% |
 | False Positive Rate | < 1% |
 | ROC-AUC | > 0.995 |
-"# RPDS_KAAD" 
